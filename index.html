@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi, Eve! - The American Civil War</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eceae3;
+  --card: #f6f4ee;
+  --rule-bg: #e4e2d8;
+  --rule-line: rgba(110,43,43,0.25);
+  --glow-a: rgba(43,58,74,0.07);
+  --glow-b: rgba(156,107,47,0.09);
+  --ink: #26282b;
+  --ink-strong: #2b3a4a;
+  --fade: #6e6c63;
+  --line: rgba(80,80,72,0.26);
+  --track: rgba(43,58,74,0.13);
+  --accent: #9c6b2f;
+  --accent-2: #2b3a4a;
+  --opt-bg: #eceae3;
+  --opt-line: rgba(38,40,43,0.16);
+  --opt-hover: #fbfaf6;
+  --ok: #44603f;
+  --ok-bg: #e3eadd;
+  --ok-text: #3a5235;
+  --no: #6e2b2b;
+  --no-bg: #efdcd9;
+  --chip-i-bg: #ddd6c4; --chip-i-fg: #5e4a22;
+  --chip-e-bg: #2b3a4a; --chip-e-fg: #eceae3;
+  --chip-k-bg: #d5ddd2; --chip-k-fg: #3a5235;
+  --chip-s-bg: #e8d6c6; --chip-s-fg: #6e2b2b;
+  --display-font: 'Playfair Display', Georgia, serif;
+  --body-font: 'Lora', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top left, var(--glow-a) 0%, transparent 55%),
+    radial-gradient(ellipse at bottom right, var(--glow-b) 0%, transparent 55%),
+    var(--bg);
+  padding: 2.2rem 1rem 4rem;
+  font-family: var(--body-font);
+  color: var(--ink);
+  line-height: 1.62;
+}
+.container { max-width: 820px; margin: 0 auto; }
+
+/* HEADER */
+.header-block { text-align: center; margin-bottom: 2rem; }
+.eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 1rem;
+}
+.greeting {
+  font-family: var(--display-font);
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  font-weight: 700; line-height: 1.02; color: var(--ink-strong);
+  margin-bottom: 0.4rem;
+}
+.masthead {
+  font-family: var(--display-font);
+  font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 600;
+  font-style: italic; color: var(--accent-2); margin-top: 0.2rem; line-height: 1.15;
+}
+.sub { font-size: 1.02rem; color: var(--fade); margin-top: 0.7rem; font-style: italic; }
+.rule { width: 64px; height: 3px; background: var(--accent); margin: 1.6rem auto 0; }
+
+/* INTRO */
+.intro-box {
+  background: var(--card); border: 1px solid var(--line);
+  border-left: 4px solid var(--accent); padding: 1.4rem 1.6rem; margin-bottom: 1.6rem;
+}
+.intro-label {
+  font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.7rem;
+}
+.intro-text { font-size: 0.99rem; }
+.intro-text strong { color: var(--ink-strong); }
+
+.rules-box {
+  background: var(--rule-bg); border: 1px solid var(--rule-line);
+  padding: 1.3rem 1.6rem; margin-bottom: 1.8rem;
+}
+.rules-label {
+  font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--accent-2); font-weight: 700; margin-bottom: 0.8rem;
+}
+.rules-box ul { list-style: none; }
+.rules-box li {
+  position: relative; padding-left: 1.5rem; margin-bottom: 0.55rem; font-size: 0.93rem;
+}
+.rules-box li:before {
+  content: "\2022"; position: absolute; left: 0.2rem; top: -0.05rem;
+  color: var(--accent); font-weight: 700; font-size: 1.1rem;
+}
+.rules-box .pass-line { font-weight: 700; color: var(--ink-strong); }
+
+/* KEY ROW */
+.key-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem; margin-bottom: 2rem;
+}
+.key-item {
+  display: flex; flex-direction: column; gap: 0.45rem;
+  padding: 0.85rem 0.9rem; background: var(--card); border: 1px solid var(--line);
+}
+.chip {
+  display: inline-block; padding: 0.22rem 0.7rem; font-size: 0.68rem;
+  font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; width: fit-content;
+}
+.chip-interpretation { background: var(--chip-i-bg); color: var(--chip-i-fg); }
+.chip-evaluation { background: var(--chip-e-bg); color: var(--chip-e-fg); }
+.chip-knowledge { background: var(--chip-k-bg); color: var(--chip-k-fg); }
+.chip-source { background: var(--chip-s-bg); color: var(--chip-s-fg); }
+.chip-plan { background: var(--accent); color: var(--bg); }
+.key-desc { font-size: 0.8rem; color: var(--fade); font-style: italic; }
+
+/* BUTTONS */
+.primary-btn {
+  width: 100%; display: flex; align-items: center; gap: 1rem;
+  padding: 1.25rem 1.5rem; background: var(--ink-strong); color: var(--bg);
+  border: none; cursor: pointer; font-family: inherit; text-align: left;
+  transition: all 0.2s; margin-top: 0.4rem;
+}
+.primary-btn:hover { background: var(--accent-2); transform: translateY(-2px); }
+.btn-txt { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; }
+.btn-title { font-family: var(--display-font); font-size: 1.25rem; font-weight: 700; font-style: italic; }
+.btn-sub { font-size: 0.82rem; opacity: 0.82; }
+.btn-arrow { font-size: 1.5rem; color: var(--accent); }
+
+.footer {
+  text-align: center; font-size: 0.78rem; color: var(--fade); font-style: italic;
+  margin-top: 2.3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); line-height: 1.6;
+}
+
+/* QUIZ */
+.quiz-top { margin-bottom: 1.4rem; }
+.quiz-eyebrow {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.55rem; gap: 1rem; flex-wrap: wrap;
+}
+.quiz-progress { color: var(--fade); font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0.04em; }
+.progress-track { height: 3px; background: var(--track); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); transition: width 0.35s ease; }
+
+.quiz-card { background: var(--card); border: 1px solid var(--line); padding: 1.9rem 1.7rem; margin-bottom: 1.3rem; }
+.quiz-meta { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.section-tag { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fade); font-style: italic; }
+.marks-chip {
+  margin-left: auto; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+  color: var(--accent-2); border: 1px solid var(--line); padding: 0.2rem 0.6rem;
+}
+.question-text { font-family: var(--display-font); font-size: 1.34rem; line-height: 1.4; margin-bottom: 0.6rem; font-style: italic; color: var(--ink-strong); }
+.plan-instruction { font-size: 0.88rem; color: var(--fade); margin-bottom: 1.2rem; font-style: italic; }
+
+.options { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.4rem; }
+.option {
+  display: flex; align-items: flex-start; gap: 0.85rem;
+  padding: 0.95rem 1.05rem; background: var(--opt-bg);
+  border: 1px solid var(--opt-line); cursor: pointer;
+  font-family: inherit; text-align: left; font-size: 0.95rem; line-height: 1.5;
+  color: var(--ink); transition: all 0.18s; width: 100%;
+}
+.option:hover:not(:disabled) { background: var(--opt-hover); border-color: var(--accent); }
+.option:disabled { cursor: default; }
+.option.selected { background: var(--opt-hover); border-color: var(--accent); border-width: 2px; padding: 0.89rem 0.99rem; }
+.option.correct { background: var(--ok-bg); border-color: var(--ok); border-width: 2px; padding: 0.89rem 0.99rem; }
+.option.wrong { background: var(--no-bg); border-color: var(--no); border-width: 2px; padding: 0.89rem 0.99rem; }
+.option.dimmed { opacity: 0.5; }
+.opt-letter { font-family: var(--display-font); font-style: italic; font-weight: 700; color: var(--accent); min-width: 1.3rem; }
+.opt-box {
+  min-width: 1.15rem; height: 1.15rem; margin-top: 0.12rem; border: 1.5px solid var(--accent);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;
+}
+.opt-box.ticked { background: var(--accent); color: var(--bg); }
+.opt-text { flex: 1; }
+.opt-verdict { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.15rem 0.45rem; white-space: nowrap; }
+.opt-verdict.belongs { background: var(--ok); color: #fff; }
+.opt-verdict.leave { background: var(--no); color: #fff; }
+.opt-note { font-size: 0.82rem; color: var(--fade); font-style: italic; margin-top: 0.4rem; line-height: 1.45; }
+.opt-mark { font-weight: 700; font-size: 1.15rem; }
+
+.explanation { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent-2); padding: 1.15rem 1.3rem; margin-bottom: 1.4rem; }
+.expl-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-2); font-weight: 700; margin-bottom: 0.55rem; }
+.expl-marks { font-weight: 700; color: var(--ink-strong); margin-bottom: 0.5rem; font-size: 0.95rem; }
+.expl-text { font-size: 0.94rem; line-height: 1.62; }
+
+.quiz-actions { display: flex; justify-content: flex-end; gap: 0.8rem; flex-wrap: wrap; }
+.action-btn {
+  padding: 0.75rem 1.6rem; background: var(--accent-2); border: none; color: var(--bg);
+  font-family: inherit; font-size: 0.96rem; cursor: pointer; font-weight: 700; letter-spacing: 0.02em;
+}
+.action-btn:hover:not(:disabled) { background: var(--ink-strong); }
+.action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.quiz-foot { display: flex; justify-content: flex-end; align-items: center; font-size: 0.84rem; color: var(--fade); margin-top: 0.2rem; }
+.score-tally { font-style: italic; }
+
+/* RESULTS */
+.result-head { text-align: center; margin-bottom: 1.6rem; }
+.verdict-badge { display: inline-block; padding: 0.5rem 1.6rem; font-family: var(--display-font); font-style: italic; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+.verdict-badge.pass { background: var(--ok); color: #fff; }
+.verdict-badge.fail { background: var(--no); color: #fff; }
+.score-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+.score-block { background: var(--card); border: 1px solid var(--line); padding: 1.4rem 1rem; text-align: center; }
+.score-num { font-family: var(--display-font); font-size: 2.9rem; font-weight: 700; font-style: italic; line-height: 1; color: var(--ink-strong); }
+.score-num.red { color: var(--no); }
+.score-num.green { color: var(--ok); }
+.score-den { font-size: 1.1rem; color: var(--fade); font-weight: 400; }
+.score-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fade); margin-top: 0.5rem; font-weight: 700; }
+.result-msg { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 1.3rem 1.5rem; margin-bottom: 1.6rem; font-size: 0.98rem; line-height: 1.65; }
+.result-msg.fail-msg { border-left-color: var(--no); }
+.result-msg strong { color: var(--ink-strong); }
+
+.breakdown-block { background: var(--card); border: 1px solid var(--line); padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; }
+.breakdown-label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 1rem; text-align: center; }
+.breakdown-row { display: grid; grid-template-columns: 1fr 110px 56px; gap: 0.8rem; align-items: center; margin-bottom: 0.7rem; font-size: 0.85rem; }
+.breakdown-name { font-style: italic; }
+.breakdown-bar { height: 8px; background: var(--track); overflow: hidden; }
+.breakdown-fill { height: 100%; background: var(--accent); transition: width 0.5s; }
+.breakdown-fill.low { background: var(--no); }
+.breakdown-score { color: var(--fade); text-align: right; font-weight: 700; }
+
+.review-label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 1rem; text-align: center; }
+.review-card { background: var(--card); border: 1px solid var(--line); padding: 1.1rem 1.3rem; margin-bottom: 0.8rem; }
+.review-header { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.7rem; flex-wrap: wrap; }
+.review-num { font-family: var(--display-font); font-weight: 700; color: var(--accent); font-style: italic; }
+.verdict { padding: 0.18rem 0.55rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; }
+.verdict.correct { background: var(--ok); color: #fff; }
+.verdict.wrong { background: var(--no); color: #fff; }
+.verdict.partial { background: var(--accent-2); color: var(--bg); }
+.review-q { font-style: italic; font-size: 0.96rem; line-height: 1.5; margin-bottom: 0.6rem; color: var(--ink-strong); }
+.review-correct { font-size: 0.85rem; color: var(--ok-text); margin-bottom: 0.55rem; line-height: 1.5; font-weight: 700; }
+.review-corr-label { font-style: italic; margin-right: 0.3rem; font-weight: 400; }
+.review-expl { font-size: 0.84rem; line-height: 1.58; padding-top: 0.55rem; border-top: 1px solid var(--line); }
+
+.result-actions { margin-top: 1.8rem; }
+.hidden { display: none !important; }
+
+@media (max-width: 560px) {
+  .quiz-card { padding: 1.4rem 1.1rem; }
+  .marks-chip { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="header-block">
+      <div class="eyebrow">Edexcel A Level History &middot; The American Civil War</div>
+      <div class="greeting">Hi, Eve!</div>
+      <div class="masthead">The American Civil War</div>
+      <div class="sub">Causes, Course and Consequences, 1846 to 1877</div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="intro-box">
+      <div class="intro-label">About this paper</div>
+      <p class="intro-text">This paper turns your chapter notes on the American Civil War into an examined exercise. It runs from the sectional crises of western expansion, through the rise of the Republicans, secession and the war itself, to emancipation and Reconstruction. The emphasis falls on <strong>reading the evidence and weighing arguments</strong>, the skills that separate a good answer from a merely accurate one.</p>
+    </div>
+
+    <div class="rules-box">
+      <div class="rules-label">How it works</div>
+      <ul>
+        <li>Every question carries <strong>marks</strong>, and each one is followed by a detailed examiner's commentary explaining the reasoning.</li>
+        <li>Most questions test <strong>interpretation</strong> and <strong>evaluation</strong>. A few are <strong>plan your answer</strong> tasks where you choose the points that belong in a strong essay.</li>
+        <li>The wrong options are written to be plausible, so read every choice closely before you commit. There is no going back once a question is submitted.</li>
+        <li class="pass-line">You must score at least 75% to pass. If you fall short you start the whole paper again, freshly shuffled, until you reach the mark.</li>
+      </ul>
+    </div>
+
+    <div class="key-row">
+      <div class="key-item">
+        <span class="chip chip-interpretation">Interpretation</span>
+        <span class="key-desc">Sources, quotations, what the evidence reveals</span>
+      </div>
+      <div class="key-item">
+        <span class="chip chip-evaluation">Evaluation</span>
+        <span class="key-desc">"How far" judgements and weighing of causes</span>
+      </div>
+      <div class="key-item">
+        <span class="chip chip-plan">Plan Your Answer</span>
+        <span class="key-desc">Build the backbone of a strong essay</span>
+      </div>
+    </div>
+
+    <button class="primary-btn" id="begin-btn">
+      <span class="btn-txt">
+        <span class="btn-title">Begin the examination</span>
+        <span class="btn-sub" id="begin-sub"></span>
+      </span>
+      <span class="btn-arrow">&rarr;</span>
+    </button>
+
+    <div class="footer">Covering: western expansion &middot; the rise of the Republicans &middot; the 1860 election and secession &middot; the war 1861 to 1865 &middot; home and foreign fronts &middot; Reconstruction</div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="hidden">
+    <div class="quiz-top">
+      <div class="quiz-eyebrow">
+        <span id="quiz-section-name"></span>
+        <span class="quiz-progress" id="quiz-progress"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-meta">
+        <span class="chip" id="type-chip"></span>
+        <span class="section-tag" id="section-tag"></span>
+        <span class="marks-chip" id="marks-chip"></span>
+      </div>
+      <h2 class="question-text" id="question-text"></h2>
+      <div class="plan-instruction hidden" id="plan-instruction">Select every point that belongs in a strong answer. Partial marks are awarded, and choosing a weak point costs you.</div>
+      <div class="options" id="options-container"></div>
+      <div class="explanation hidden" id="explanation">
+        <div class="expl-label">Examiner's Commentary</div>
+        <div class="expl-marks" id="expl-marks"></div>
+        <div class="expl-text" id="expl-text"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="action-btn" id="action-btn">Submit Answer</button>
+      </div>
+    </div>
+
+    <div class="quiz-foot"><span class="score-tally" id="score-tally"></span></div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="result-screen" class="hidden">
+    <div class="result-head">
+      <div class="verdict-badge" id="verdict-badge"></div>
+    </div>
+    <div class="score-row">
+      <div class="score-block"><div class="score-num" id="r-marks"></div><div class="score-label">Marks</div></div>
+      <div class="score-block"><div class="score-num" id="r-percent"></div><div class="score-label">Result</div></div>
+      <div class="score-block"><div class="score-num" id="r-needed">75<span class="score-den">%</span></div><div class="score-label">To Pass</div></div>
+    </div>
+
+    <div class="result-msg" id="result-msg"></div>
+
+    <div class="breakdown-block">
+      <div class="breakdown-label">Performance by topic</div>
+      <div id="breakdown-rows"></div>
+    </div>
+
+    <div id="review-wrap" class="hidden">
+      <div class="review-label">Review every question</div>
+      <div id="review-cards"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="primary-btn" id="restart-btn">
+        <span class="btn-txt">
+          <span class="btn-title" id="restart-title"></span>
+          <span class="btn-sub" id="restart-sub"></span>
+        </span>
+        <span class="btn-arrow" id="restart-arrow">&#8635;</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [{"section": "Western Expansion, 1846 to 1854", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The Wilmot Proviso of 1846 proposed what, igniting the sectional quarrel over the territories?", "options": ["To ban slavery in any territory gained from the war with Mexico.", "To admit California to the Union at once as a fully slave state.", "To repeal the old Missouri Compromise line immediately and for good.", "To grant every western territory a direct popular vote on slavery."], "correct": 0, "explanation": "The Proviso sought to keep slavery out of the Mexican Cession. It never passed, but it forced the question of slavery in the West onto the national stage and split politicians along sectional rather than party lines."}, {"section": "Western Expansion, 1846 to 1854", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The Compromise of 1850 included which provision that especially angered the North?", "options": ["The immediate abolition of slavery in the federal District of Columbia.", "A tough new Fugitive Slave Act forcing Northerners to help return escapees.", "The admission of California to the Union as a fully fledged slave state.", "A sweeping federal ban on slavery across every western territory."], "correct": 1, "explanation": "The strengthened Fugitive Slave Act drew Northerners into enforcing slavery in person, hardening anti-slavery feeling and making the system feel like a national, not merely Southern, institution."}, {"section": "Rise of the Republican Party, 1854 to 1860", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The Kansas-Nebraska Act of 1854, drafted by Stephen Douglas, applied which principle to those territories?", "options": ["Immediate and complete abolition of slavery throughout the western lands.", "Popular sovereignty, letting the settlers themselves vote on slavery.", "An extension of the old Missouri Compromise line right out to the Pacific.", "A permanent federal guarantee of slavery across both new territories."], "correct": 1, "explanation": "By letting settlers decide, the act repealed the Missouri Compromise restriction and reopened the West to slavery. The result was violent struggle in Bleeding Kansas and the rise of the new Republican Party."}, {"section": "Rise of the Republican Party, 1854 to 1860", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "In the 1857 Dred Scott decision, the Supreme Court ruled what?", "options": ["That slavery itself had suddenly become wholly unconstitutional everywhere in the country.", "That Congress could not bar slavery in the territories and that Black people were not citizens.", "That each territory had to hold a popular vote before admitting any slavery.", "That the old Missouri Compromise line should be restored permanently."], "correct": 1, "explanation": "The ruling denied that Congress could exclude slavery from the territories and held that people of African descent were not citizens. It delighted the South, enraged the North and made compromise far harder."}, {"section": "1860 Election and Secession", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "Which state was the first to secede from the Union after Lincoln's election in 1860?", "options": ["Virginia, the largest and most populous of the Southern states.", "South Carolina, long the most militant of the slaveholding states.", "Texas, the newest and most western of the Southern states.", "Georgia, the most productive cotton state of the Deep South."], "correct": 1, "explanation": "South Carolina led the way in December 1860, soon followed by six more Deep South states. Its long record of nullification and pro-slavery militancy made it the natural first mover."}, {"section": "1860 Election and Secession", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The Civil War began in April 1861 with the Confederate bombardment of which fort?", "options": ["Fort Donelson, on the Cumberland River in Tennessee.", "Fort Henry, guarding the Tennessee River in the west.", "Fort Sumter, in the harbour at Charleston, South Carolina.", "Fort Monroe, at the tip of the peninsula in Virginia."], "correct": 2, "explanation": "The attack on the federal garrison at Fort Sumter in Charleston harbour opened the war and pushed four more states into the Confederacy. Lincoln's call for troops in response forced the upper South to choose sides."}, {"section": "The War, 1861 to 1865", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The Emancipation Proclamation, issued on 1 January 1863, declared what?", "options": ["That every enslaved person in the United States was now immediately free.", "That the enslaved in the rebelling Confederate states were to be freed.", "That slavery was abolished at once in the loyal Union border states.", "That the slave trade, though not slavery itself, was finally ended."], "correct": 1, "explanation": "It freed enslaved people in areas still in rebellion, not in the loyal border states, and changed the war's purpose to include ending slavery. It also opened the path to Black enlistment in the Union army."}, {"section": "The War, 1861 to 1865", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The July 1863 battle widely seen as the military turning point in the East was fought where?", "options": ["Antietam, the single bloodiest day, in Maryland.", "Bull Run, the war's first major clash, in Virginia.", "Gettysburg, where Lee's invasion was halted, in Pennsylvania.", "Chancellorsville, Lee's brilliant but costly masterpiece, in Virginia."], "correct": 2, "explanation": "Lee's defeat at Gettysburg ended his second invasion of the North and, with the fall of Vicksburg the next day, marked the war's decisive shift toward the Union."}, {"section": "The War, 1861 to 1865", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The war effectively ended in April 1865 when Lee surrendered to Grant at which location?", "options": ["Appomattox Court House, a quiet village in Virginia.", "Richmond, the captured Confederate capital in Virginia.", "Petersburg, the besieged rail junction in Virginia.", "Atlanta, the burned rail and supply hub in Georgia."], "correct": 0, "explanation": "Lee's surrender of the Army of Northern Virginia at Appomattox brought the main fighting to a close. Other Confederate forces gave up within weeks, ending four years of war."}, {"section": "Reconstruction, 1865 to 1877", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "Which amendment, ratified in 1865, abolished slavery throughout the United States?", "options": ["The Thirteenth Amendment.", "The Fourteenth Amendment.", "The Fifteenth Amendment.", "The Tenth Amendment."], "correct": 0, "explanation": "The Thirteenth Amendment ended slavery nationwide, completing what the Emancipation Proclamation had begun. The Fourteenth and Fifteenth then addressed citizenship and voting rights."}, {"section": "Reconstruction, 1865 to 1877", "chip": "Knowledge", "marks": 2, "kind": "mcq", "question": "The Fourteenth Amendment of 1868 is best known for guaranteeing what?", "options": ["The right of every individual citizen to own and carry firearms.", "Citizenship and the equal protection of the laws for all born or naturalised here.", "The final abolition of the long-running Atlantic slave trade.", "The right of individual states to choose to leave the Union entirely and peacefully."], "correct": 1, "explanation": "By granting citizenship and equal protection it directly overturned the logic of Dred Scott and laid the constitutional groundwork for later civil rights claims, even though enforcement soon faltered."}, {"section": "Western Expansion, 1846 to 1854", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "Historians often say the war with Mexico 'brought the slavery question to the centre of politics'. Which reading best supports that claim?", "options": ["The war abolished slavery in all of the newly won territories straight away.", "Vast new land forced Americans to decide whether slavery would expand westward.", "The war united North and South in a shared patriotic purpose for a generation.", "The territories gained were far too small to matter to the slavery debate at all."], "correct": 1, "explanation": "Victory delivered enormous territory, and the unavoidable question of slavery's expansion into it shattered the old habit of evasion. The Wilmot Proviso showed at once how the land would split politics along sectional lines."}, {"section": "Rise of the Republican Party, 1854 to 1860", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "The Kansas-Nebraska Act is often called the act that destroyed the Second Party System. Which explanation best fits?", "options": ["It strengthened both the Whigs and the Democrats and made them far more united.", "By reopening slavery in the territories it split the Whigs and birthed the Republicans.", "It abolished organised political parties altogether for several years afterwards.", "It had no measurable effect at all on the structure of the existing parties."], "correct": 1, "explanation": "The act broke the Whigs along sectional lines and drew anti-slavery Northerners into a new party defined by opposition to slavery's spread. A party system organised around national coalitions gave way to one split by section."}, {"section": "Rise of the Republican Party, 1854 to 1860", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "John Brown's 1859 raid on Harpers Ferry produced sharply opposite reactions North and South. What does that contrast best reveal?", "options": ["That both sections firmly agreed John Brown was nothing but a common criminal.", "How far the sections had drifted: a martyr to many in the North, a murderer to the South.", "That the South strongly approved of John Brown's violent actions against slavery.", "That Northerners were almost entirely indifferent to news of the Harpers Ferry raid."], "correct": 1, "explanation": "Many Northerners mourned Brown as a martyr while Southerners saw confirmation that the North wanted slave insurrection. The gulf between these responses shows how little common ground remained by 1859."}, {"section": "1860 Election and Secession", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "Lincoln won the presidency in 1860 without appearing on most Southern ballots. What does this best illustrate?", "options": ["That Lincoln enjoyed broad and remarkably even support right across the whole country.", "That parties and voters had fractured, so a candidate could win while absent in a region.", "That the Southern states had in fact already left the Union before the 1860 election.", "That the final result was a narrow and bitterly disputed margin in every single state."], "correct": 1, "explanation": "Lincoln carried the populous North and won the electoral college while barely registering in the South. The split shows a political system breaking into sectional blocs, which is why secession followed so quickly."}, {"section": "1860 Election and Secession", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "Secessionists framed their cause as defending 'states' rights'. How should a historian best interpret that language?", "options": ["As a complete account of secession that had nothing whatever to do with slavery.", "As a constitutional vocabulary that here chiefly served to defend the right to hold slaves.", "As clear proof that slavery played no part at all in bringing on the secession crisis.", "As evidence that the South was seeking rights for all of its inhabitants equally."], "correct": 1, "explanation": "States' rights was the constitutional language, but the right at stake was overwhelmingly the protection of slavery, as secession declarations made explicit. Reading the slogan without that content misses what the crisis was actually about."}, {"section": "The War, 1861 to 1865", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "The Emancipation Proclamation freed almost no one on the day it was issued, yet historians call it pivotal. Why?", "options": ["Because it instantly set free every enslaved person right across the whole country.", "Because it recast the war's purpose, deterred foreign recognition and enlisted Black soldiers.", "Because it brought the fighting to an end within just a few weeks of its announcement.", "Because in practice it applied mainly to the loyal slaveholding border states."], "correct": 1, "explanation": "Its immediate legal reach was limited to rebel areas, but it turned the war into a struggle against slavery, made European backing for the South untenable and brought tens of thousands of Black men into Union ranks."}, {"section": "The War, 1861 to 1865", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "Northern advantages in population, industry and railways are often stressed. Which interpretation uses them most carefully?", "options": ["They guaranteed a swift and easy Union victory right from the very first battle of the war.", "They gave deep long-term strength, but it still had to be mobilised and led well to count.", "They were so slight that the two sides were really about equal in resources all along.", "They mattered only at sea and had no bearing whatever on the great land campaigns."], "correct": 1, "explanation": "Material superiority was real and ultimately weighed heavily, but it was potential, not destiny. It took years of organisation, determined leadership and hard fighting to convert resources into victory, which is why the war was long."}, {"section": "Reconstruction, 1865 to 1877", "chip": "Interpretation", "marks": 3, "kind": "mcq", "question": "The end of Reconstruction in 1877 is sometimes described as a 'betrayal'. Which reading best supports that description?", "options": ["Federal protection withdrew and white-supremacist rule returned, stripping new rights away.", "Reconstruction had already won permanent equality, so its end actually changed nothing.", "The freed people themselves freely chose to give up the new rights they had just won.", "The North had never granted any rights at all for the South to be able to take back."], "correct": 0, "explanation": "With federal troops withdrawn, Southern states rolled back Black political and civil rights through violence and law. Gains made under the Fourteenth and Fifteenth Amendments were hollowed out, which is the sense in which the era ended in betrayal."}, {"section": "Rise of the Republican Party, 1854 to 1860", "chip": "Source", "marks": 4, "kind": "mcq", "question": "An 1856 Republican campaign poster shows Bleeding Kansas as the work of a brutal 'Slave Power' conspiracy. As evidence, this source is most valuable for showing what?", "options": ["A neutral and reliable account of exactly who first started the violence in Kansas.", "How the new party rallied Northern opinion by casting events as a sinister Slave Power.", "Conclusive proof that a formal, organised conspiracy of slaveholders genuinely existed.", "That Northern voters were broadly indifferent to the bloody events out in Kansas."], "correct": 1, "explanation": "A campaign poster is persuasion, not reportage, so it cannot prove who was to blame. Its value is in revealing Republican strategy and the Slave Power idea that drew Northern voters to the party."}, {"section": "Reconstruction, 1865 to 1877", "chip": "Source", "marks": 4, "kind": "mcq", "question": "A Northern magazine cartoon of 1874 depicts a freedman crushed between armed white groups labelled 'White League' and 'KKK'. For a historian, this source is most useful as evidence of what?", "options": ["A precise statistical record of the scale of racial violence across the whole South.", "Northern awareness of, and sympathy with, the terror used to undermine Reconstruction.", "Firm proof that such organised violence had in fact already ended well before 1874.", "An impartial account written carefully from the Southern white point of view."], "correct": 1, "explanation": "The cartoon is an opinion piece, so it offers feeling rather than figures. It is strong evidence that part of the Northern public recognised and condemned anti-Black terror, even as political will to resist it was fading."}, {"section": "Western Expansion, 1846 to 1854", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How far do you agree that the Compromise of 1850 made civil war more likely rather than less?", "options": ["Largely agree: it bought a decade of delay but inflamed the North and left the core question open.", "Largely disagree: it settled the sectional quarrel so fully that the later war owed nothing to it.", "Agree completely: it caused the war directly and on its own, with no other factor playing a part.", "Disagree entirely: it brought lasting harmony, and the war that followed was wholly unconnected."], "correct": 0, "explanation": "The compromise postponed conflict but solved nothing fundamental, and its Fugitive Slave Act radicalised Northern opinion. It made later rupture more likely without being the sole cause, so the strongest answer holds delay and aggravation together rather than treating the measure as either a cure or the single trigger."}, {"section": "Rise of the Republican Party, 1854 to 1860", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How important was the Dred Scott decision in pushing the nation toward war?", "options": ["Very important: it discredited compromise and convinced the North the courts served slavery.", "Of little importance: the ruling was calmly accepted across the North and changed few minds.", "All-important: it was the single and entirely sufficient cause, with everything else irrelevant.", "Entirely unimportant: it had no effect on Northern opinion or on the standing of the parties."], "correct": 0, "explanation": "Dred Scott seemed to nationalise slavery and made the moderate middle ground look impossible, swelling Republican support. It was a powerful accelerant rather than a lone cause, which is why both the dismissive readings and the single-cause reading miss the mark."}, {"section": "1860 Election and Secession", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How far was slavery, rather than states' rights, the fundamental cause of secession?", "options": ["Slavery was fundamental: the secession declarations centred on protecting it above all else.", "States' rights was fundamental and slavery merely incidental, dragged in later by historians.", "Neither mattered much, since secession was driven purely by tariffs and economic grievance.", "Both were equally central yet entirely separate, with no real relationship between the two."], "correct": 0, "explanation": "The secession documents repeatedly named the defence of slavery as the cause, with states' rights serving as the vehicle. Tariffs and economics were secondary, so the strongest judgement makes slavery fundamental while explaining how the states' rights argument carried it."}, {"section": "The War, 1861 to 1865", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How far did the North win the war because of its greater resources rather than its leadership?", "options": ["Resources were simply everything, since Northern leadership was poor and contributed nothing.", "Resources gave the means, but leadership was needed to turn that potential into real victory.", "Leadership was everything, and the resources of the two sides were really broadly equal.", "Neither resources nor leadership mattered, since the South just lost heart for no clear reason."], "correct": 1, "explanation": "The Union's edge in men, industry and railways was vital, but the early war showed that resources alone did not win battles. Effective political and military leadership was required to harness them, so the best answer weighs means and direction together."}, {"section": "The War, 1861 to 1865", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How far was 'King Cotton' diplomacy a serious miscalculation by the Confederacy?", "options": ["A clear miscalculation: it ignored European stockpiles and other suppliers, and aid never came.", "A brilliant success that very nearly brought Britain straight into the war on the Southern side.", "It made no difference whatever, since British policy had nothing to do with cotton at any point.", "It cannot be judged at all, since no evidence survives about Confederate foreign policy."], "correct": 0, "explanation": "The South assumed cotton shortage would compel British recognition, but surplus stocks and new sources from Egypt and India blunted the pressure, and emancipation made backing the South politically toxic. The plan failed, even if it looked plausible in 1861, which is why the triumphant and dismissive readings both distort it."}, {"section": "The War, 1861 to 1865", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How far did the Emancipation Proclamation change the meaning of the war?", "options": ["It changed nothing, since it freed no one at once and the war stayed exactly what it was.", "It transformed the war into a fight against slavery, even though its legal reach was narrow.", "It instantly ended slavery everywhere and so settled the whole moral argument at a stroke.", "It mattered only abroad and had no effect whatever on the war within the United States."], "correct": 1, "explanation": "Legally narrow on day one, the Proclamation nonetheless redefined the conflict as a war against slavery, deterred foreign recognition and enabled Black enlistment. The strongest judgement separates limited immediate effect from large transformation of meaning, which the absolute options collapse."}, {"section": "Reconstruction, 1865 to 1877", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How far did Reconstruction fail to secure lasting rights for freed African Americans?", "options": ["It largely failed at first, as federal withdrawal stripped rights, yet embedded lasting guarantees.", "It succeeded completely, securing full and permanent equality that was never afterwards challenged.", "It failed totally and utterly, leaving behind nothing of any lasting value to anyone whatsoever.", "It cannot really be assessed, since the period is far too poorly documented for any judgement."], "correct": 0, "explanation": "Reconstruction collapsed in practice after 1877 as terror and disfranchisement undid its gains, so in the short run it failed. But the Fourteenth and Fifteenth Amendments survived as tools for the future, so the balanced verdict recognises both the immediate defeat and the long-term legacy."}, {"section": "Reconstruction, 1865 to 1877", "chip": "Evaluation", "marks": 5, "kind": "mcq", "question": "How far was Andrew Johnson responsible for the difficulties of Reconstruction?", "options": ["He bears sole responsibility, and but for his personal failings it would surely have succeeded.", "He bears significant blame for his leniency and clashes, but resistance and fatigue ran deeper.", "He bears no responsibility at all, since the president had no influence over the policy.", "Responsibility cannot be assigned, as the evidence about his conduct is far too thin to judge."], "correct": 1, "explanation": "Johnson's lenient terms and obstruction of Congress genuinely hampered Reconstruction, but deep Southern resistance and waning Northern commitment would have strained it regardless. The strongest answer gives him substantial blame without making him the sole cause."}, {"section": "Rise of the Republican Party, 1854 to 1860", "chip": "Plan Your Answer", "marks": 6, "kind": "plan", "question": "Essay: 'The Civil War was caused more by the breakdown of the political system than by the moral conflict over slavery.' Plan a balanced answer by choosing the points that belong.", "planOptions": [{"text": "The collapse of the Whigs and the rise of a sectional Republican Party removed the national coalitions that had contained conflict.", "include": true, "note": "Belongs: core evidence for the political-breakdown side."}, {"text": "The moral argument over slavery, sharpened by works like Uncle Tom's Cabin and by Bleeding Kansas, gave the conflict its depth and passion.", "include": true, "note": "Belongs: carries the moral-conflict side of the argument."}, {"text": "The two strands fed each other: it was the moral issue of slavery's expansion that broke the parties in the first place.", "include": true, "note": "Belongs: the synthesis that turns description into judgement."}, {"text": "Key episodes such as Kansas-Nebraska and Dred Scott show political and moral crises escalating together.", "include": true, "note": "Belongs: precise evidence linking both factors."}, {"text": "A detailed account of the battlefield tactics used at Gettysburg.", "include": false, "note": "Leave out: the question is about causes, not the conduct of the war."}, {"text": "The claim that no American cared about slavery until 1860.", "include": false, "note": "Leave out: factually false and would undermine the answer."}], "explanation": "A top plan weighs political breakdown against moral conflict and, crucially, shows how the slavery question drove the political collapse, anchored in evidence such as Kansas-Nebraska and Dred Scott, while avoiding military narrative and false claims."}, {"section": "Reconstruction, 1865 to 1877", "chip": "Plan Your Answer", "marks": 6, "kind": "plan", "question": "Essay: 'Reconstruction was a revolution that failed.' How far do you agree? Plan a balanced answer by choosing the points that belong.", "planOptions": [{"text": "The Thirteenth, Fourteenth and Fifteenth Amendments amounted to a genuine constitutional revolution in citizenship and rights.", "include": true, "note": "Belongs: evidence that real and radical change was attempted."}, {"text": "White terror, the withdrawal of federal troops in 1877 and Northern fatigue rolled back those gains in practice.", "include": true, "note": "Belongs: evidence for the failure side of the argument."}, {"text": "Freed people built churches, schools and political participation that left a lasting mark despite the rollback.", "include": true, "note": "Belongs: complicates a simple story of total failure."}, {"text": "The amendments survived to be revived by the civil rights movement, so the revolution was deferred rather than wholly defeated.", "include": true, "note": "Belongs: the nuanced judgement that lifts the answer."}, {"text": "A full biography of Ulysses S. Grant's military career before 1865.", "include": false, "note": "Leave out: outside the scope of a question on Reconstruction."}, {"text": "The claim that slavery legally continued unchanged after 1865.", "include": false, "note": "Leave out: factually false, since the Thirteenth Amendment abolished it."}], "explanation": "A strong plan agrees that Reconstruction was revolutionary in ambition yet failed in the short term, while noting lasting achievements and the later revival of its amendments, all supported by precise evidence rather than narrative drift or false claims."}];
+const PASS_MARK = 75;
+const LETTERS = ['A','B','C','D','E','F'];
+
+let order = [], idx = 0, answers = [], revealed = [], earned = [];
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function chipClass(q){
+  if(q.kind==='plan') return 'chip-plan';
+  if(q.chip==='Evaluation') return 'chip-evaluation';
+  if(q.chip==='Knowledge') return 'chip-knowledge';
+  if(q.chip==='Source') return 'chip-source';
+  return 'chip-interpretation';
+}
+
+function buildOrder(){
+  order = shuffle(QUESTIONS.map(q => {
+    const c = Object.assign({}, q);
+    if(q.kind === 'plan'){
+      c.planOptions = shuffle(q.planOptions.map(o => Object.assign({}, o)));
+    } else {
+      const opts = q.options.map((t,i) => ({t, c: i===q.correct}));
+      shuffle(opts);
+      c.options = opts.map(o => o.t);
+      c.correct = opts.findIndex(o => o.c);
+    }
+    return c;
+  }));
+  idx = 0;
+  answers = order.map(()=>undefined);
+  revealed = order.map(()=>false);
+  earned = order.map(()=>0);
+}
+
+function totalMarks(){ return order.reduce((s,q)=>s+q.marks,0); }
+function earnedMarks(){ return earned.reduce((s,m)=>s+m,0); }
+
+function show(screen){
+  document.getElementById('start-screen').classList.toggle('hidden', screen!=='start');
+  document.getElementById('quiz-screen').classList.toggle('hidden', screen!=='quiz');
+  document.getElementById('result-screen').classList.toggle('hidden', screen!=='result');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+function renderQuiz(){
+  const q = order[idx];
+  const isRevealed = revealed[idx];
+  const sel = answers[idx];
+
+  document.getElementById('quiz-section-name').textContent = q.section;
+  document.getElementById('quiz-progress').textContent = 'Question ' + (idx+1) + ' of ' + order.length;
+  document.getElementById('progress-fill').style.width = ((idx)/order.length*100) + '%';
+
+  const tc = document.getElementById('type-chip');
+  tc.className = 'chip ' + chipClass(q);
+  tc.textContent = q.chip;
+  document.getElementById('section-tag').textContent = '';
+  document.getElementById('marks-chip').textContent = q.marks + (q.marks===1?' mark':' marks');
+  document.getElementById('question-text').textContent = q.question;
+  document.getElementById('plan-instruction').classList.toggle('hidden', q.kind!=='plan');
+
+  const box = document.getElementById('options-container');
+  box.innerHTML = '';
+
+  if(q.kind==='plan'){
+    q.planOptions.forEach((o,k) => {
+      const picked = Array.isArray(sel) && sel.includes(k);
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      if(isRevealed){
+        btn.disabled = true;
+        if(o.include) btn.classList.add('correct'); else if(picked) btn.classList.add('wrong'); else btn.classList.add('dimmed');
+      } else if(picked){ btn.classList.add('selected'); }
+      let verdict = '';
+      if(isRevealed){
+        verdict = o.include ? '<span class="opt-verdict belongs">Belongs</span>' : '<span class="opt-verdict leave">Leave out</span>';
+      }
+      const note = isRevealed ? ('<div class="opt-note">' + o.note + '</div>') : '';
+      btn.innerHTML = '<span class="opt-box ' + (picked?'ticked':'') + '">' + (picked?'\u2713':'') + '</span>'
+        + '<span class="opt-text">' + o.text + note + '</span>' + verdict;
+      if(!isRevealed) btn.addEventListener('click', () => togglePlan(k));
+      box.appendChild(btn);
+    });
+  } else {
+    q.options.forEach((opt,k) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      const picked = sel===k;
+      if(isRevealed){
+        btn.disabled = true;
+        if(k===q.correct) btn.classList.add('correct');
+        else if(picked) btn.classList.add('wrong');
+        else btn.classList.add('dimmed');
+      } else if(picked){ btn.classList.add('selected'); }
+      let mark = '';
+      if(isRevealed && k===q.correct) mark = '<span class="opt-mark">\u2713</span>';
+      else if(isRevealed && picked && k!==q.correct) mark = '<span class="opt-mark">\u2717</span>';
+      btn.innerHTML = '<span class="opt-letter">' + LETTERS[k] + '</span><span class="opt-text">' + opt + '</span>' + mark;
+      if(!isRevealed) btn.addEventListener('click', () => selectOpt(k));
+      box.appendChild(btn);
+    });
+  }
+
+  const exp = document.getElementById('explanation');
+  if(isRevealed){
+    exp.classList.remove('hidden');
+    document.getElementById('expl-marks').textContent = 'You earned ' + earned[idx] + ' of ' + q.marks + ' marks.';
+    document.getElementById('expl-text').textContent = q.explanation;
+  } else { exp.classList.add('hidden'); }
+
+  const btn = document.getElementById('action-btn');
+  if(!isRevealed){
+    btn.textContent = 'Submit Answer';
+    const ready = q.kind==='plan' ? (Array.isArray(sel) && sel.length>0) : (sel!==undefined);
+    btn.disabled = !ready;
+    btn.onclick = submitAnswer;
+  } else {
+    btn.textContent = idx===order.length-1 ? 'See Result \u2192' : 'Next Question \u2192';
+    btn.disabled = false;
+    btn.onclick = nextQuestion;
+  }
+
+  document.getElementById('score-tally').textContent = 'Marks so far: ' + earnedMarks() + ' / ' + totalMarks();
+}
+
+function selectOpt(k){ if(revealed[idx]) return; answers[idx]=k; renderQuiz(); }
+function togglePlan(k){
+  if(revealed[idx]) return;
+  if(!Array.isArray(answers[idx])) answers[idx]=[];
+  const a = answers[idx];
+  const i = a.indexOf(k);
+  if(i>=0) a.splice(i,1); else a.push(k);
+  renderQuiz();
+}
+
+function submitAnswer(){
+  const q = order[idx];
+  if(q.kind==='plan'){
+    const sel = answers[idx] || [];
+    let correctCount = q.planOptions.filter(o=>o.include).length;
+    let raw = 0;
+    q.planOptions.forEach((o,k)=>{ if(sel.includes(k)) raw += o.include ? 1 : -1; });
+    raw = Math.max(0, raw);
+    earned[idx] = Math.round(q.marks * raw / correctCount);
+  } else {
+    earned[idx] = (answers[idx]===q.correct) ? q.marks : 0;
+  }
+  revealed[idx] = true;
+  renderQuiz();
+}
+
+function nextQuestion(){
+  if(idx < order.length-1){ idx++; renderQuiz(); }
+  else { renderResult(); show('result'); }
+}
+
+function renderResult(){
+  const total = totalMarks();
+  const got = earnedMarks();
+  const pct = Math.round(got/total*100);
+  const pass = pct >= PASS_MARK;
+
+  const badge = document.getElementById('verdict-badge');
+  badge.className = 'verdict-badge ' + (pass?'pass':'fail');
+  badge.textContent = pass ? 'Passed' : 'Not yet';
+
+  document.getElementById('r-marks').innerHTML = got + '<span class="score-den">/' + total + '</span>';
+  const rp = document.getElementById('r-percent');
+  rp.className = 'score-num ' + (pass?'green':'red');
+  rp.innerHTML = pct + '<span class="score-den">%</span>';
+
+  const msg = document.getElementById('result-msg');
+  if(pass){
+    msg.className = 'result-msg';
+    msg.innerHTML = '<strong>Well done, Eve.</strong> You cleared the 75% mark, which means you are reading the sources and weighing the arguments rather than just recalling facts. The full worked review is below so you can see exactly where each mark came from. Take it again any time to keep the reasoning sharp.';
+  } else {
+    msg.className = 'result-msg fail-msg';
+    msg.innerHTML = '<strong>So close, but not the pass mark yet.</strong> You scored ' + pct + '%, and the gate is 75%. As promised, you will start the whole paper again from scratch. The topic breakdown below shows where the marks slipped away, so steer your next attempt toward those areas. The questions and the options will be reshuffled, so this rewards genuine understanding rather than memorised positions. You can do this.';
+  }
+
+  // breakdown by section
+  const sections = [...new Set(order.map(q=>q.section))];
+  const rows = document.getElementById('breakdown-rows');
+  rows.innerHTML = '';
+  sections.forEach(s => {
+    let av=0, e=0;
+    order.forEach((q,i)=>{ if(q.section===s){ av+=q.marks; e+=earned[i]; } });
+    const p = av>0 ? Math.round(e/av*100) : 0;
+    const row = document.createElement('div');
+    row.className = 'breakdown-row';
+    row.innerHTML = '<div class="breakdown-name">' + s + '</div>'
+      + '<div class="breakdown-bar"><div class="breakdown-fill ' + (p<75?'low':'') + '" style="width:' + p + '%"></div></div>'
+      + '<div class="breakdown-score">' + e + '/' + av + '</div>';
+    rows.appendChild(row);
+  });
+
+  // review only on pass
+  const reviewWrap = document.getElementById('review-wrap');
+  if(pass){
+    reviewWrap.classList.remove('hidden');
+    const rc = document.getElementById('review-cards');
+    rc.innerHTML = '';
+    order.forEach((q,i) => {
+      const full = earned[i]===q.marks;
+      const zero = earned[i]===0;
+      const vClass = full ? 'correct' : (zero ? 'wrong' : 'partial');
+      const vText = full ? 'Full marks' : (zero ? 'No marks' : 'Partial: ' + earned[i] + '/' + q.marks);
+      let answerLine = '';
+      if(q.kind==='plan'){
+        const belong = q.planOptions.filter(o=>o.include).map(o=>o.text).join('  /  ');
+        answerLine = '<div class="review-correct"><span class="review-corr-label">Points that belong:</span>' + belong + '</div>';
+      } else {
+        answerLine = '<div class="review-correct"><span class="review-corr-label">Best answer:</span>' + q.options[q.correct] + '</div>';
+      }
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = '<div class="review-header"><span class="review-num">Q' + (i+1) + '</span>'
+        + '<span class="chip ' + chipClass(q) + '" style="font-size:0.66rem;">' + q.chip + '</span>'
+        + '<span class="verdict ' + vClass + '">' + vText + '</span></div>'
+        + '<div class="review-q">' + q.question + '</div>' + answerLine
+        + '<div class="review-expl">' + q.explanation + '</div>';
+      rc.appendChild(card);
+    });
+    document.getElementById('restart-title').textContent = 'Take the paper again';
+    document.getElementById('restart-sub').textContent = 'A freshly shuffled set, to keep you sharp';
+  } else {
+    reviewWrap.classList.add('hidden');
+    document.getElementById('restart-title').textContent = 'Start again';
+    document.getElementById('restart-sub').textContent = 'Reshuffled paper. You need 75% to pass';
+  }
+}
+
+function restart(){ show('start'); }
+
+document.getElementById('begin-btn').addEventListener('click', () => { buildOrder(); renderQuiz(); show('quiz'); });
+document.getElementById('restart-btn').addEventListener('click', restart);
+document.getElementById('begin-sub').textContent = QUESTIONS.length + ' questions \u00b7 ' + QUESTIONS.reduce((s,q)=>s+q.marks,0) + ' marks \u00b7 75% to pass';
+</script>
+</body>
+</html>
